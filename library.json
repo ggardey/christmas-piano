@@ -127,7 +127,7 @@
       "duration": 64,
       "file": "audio/santa-claus-is-coming-to-town-bd68c0.m4a",
       "photo": "photos/mom-b27b493c04.jpg",
-      "pos": "44% 50%"
+      "pos": "100% 50%"
     },
     {
       "id": "sleigh-ride-630109",
@@ -428,7 +428,7 @@
       "duration": 138,
       "file": "audio/silent-night-568477.m4a",
       "photo": "photos/mom-b27b493c04.jpg",
-      "pos": "44% 50%"
+      "pos": "100% 50%"
     },
     {
       "id": "silver-bells-e7a5d7",
@@ -846,7 +846,7 @@
     },
     "2025-classical-mix": {
       "photo": "photos/mom-e645578d57.jpg",
-      "pos": "50% 50%"
+      "pos": "50% 64%"
     }
   },
   "hero": "oldies",
