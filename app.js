@@ -102,7 +102,8 @@ function next(auto) {
 function prev() { if (audio.currentTime > 3 || S.i < 1) { audio.currentTime = 0; return; } S.i--; load(); }
 function addToQueue(id) {
   if (!cur()) return playFrom([id], id, 'Queue', false);
-  S.added.push(id); saveSpot(); paintModes(); toast('Added to queue');
+  if (S.added.includes(id)) return toast('Already in your queue');
+  S.added.push(id); saveSpot(); paintModes(); toast('Added to queue'); return true;
 }
 const toggle = () => audio.paused ? start() : audio.pause();
 function toggleShuffle() {
@@ -149,12 +150,18 @@ function paintTrack() {
   $('.np .like').dataset.like = t.id; paintLikes();
   lockScreen(t); paintModes(); paintRows(); paintTime(); paintState();
 }
-function paintRows() { const id = cur()?.id; $$('.row').forEach(r => r.classList.toggle('on', r.dataset.id === id)); }
+function paintRows() { paintQueued(); const id = cur()?.id; $$('.row').forEach(r => r.classList.toggle('on', r.dataset.id === id)); }
 function paintLikes() { $$('[data-like]').forEach(b => { const on = likes.includes(b.dataset.like); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 function toggleLike(id) { const on = !likes.includes(id); likes = on ? [id, ...likes] : likes.filter(x => x !== id); store.set('likes', likes); paintLikes(); toast(on ? 'Added to Liked' : 'Removed from Liked'); }
-function fly(b) { // the button becomes a check while the song's picture hops into the player bar
-  clearTimeout(b.t); b.classList.add('done'); b.innerHTML = '<svg viewBox="0 0 24 24"><path class="tick" d="M5 12.5l4.6 4.6L19 7.5" pathLength="1"/></svg>';
-  b.t = setTimeout(() => { b.classList.remove('done'); b.innerHTML = '<svg><use href="#i-queue"/></svg>'; }, 1500);
+/* the queue button is a check for as long as the song is waiting in the queue */
+function paintQueued() {
+  $$('[data-queue]').forEach(b => {
+    const on = S.added.includes(b.dataset.queue); if (on === b.classList.contains('done')) return;
+    b.classList.toggle('done', on); b.setAttribute('aria-pressed', on);
+    b.innerHTML = on ? '<svg viewBox="0 0 24 24"><path class="tick" d="M5 12.5l4.6 4.6L19 7.5" pathLength="1"/></svg>' : '<svg><use href="#i-queue"/></svg>';
+  });
+}
+function fly(b) { // the song's picture hops into the player bar
   const art = $('.art', b.closest('.item')), to = $('.bar .art');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !art || !to) return;
   const a = art.getBoundingClientRect(), z = to.getBoundingClientRect(), g = art.cloneNode(true), dx = z.left - a.left, dy = z.top - a.top;
@@ -190,7 +197,7 @@ function paintModes() {
   s.classList.toggle('on', S.shuffle); s.setAttribute('aria-pressed', S.shuffle);
   r.classList.toggle('on', S.repeat !== 'off'); r.classList.toggle('one', S.repeat === 'one');
   r.setAttribute('aria-label', { all: 'Repeat: playlist', one: 'Repeat: this song', off: 'Repeat: off' }[S.repeat]);
-  const n = byId.get(S.added[0] ?? S.queue[S.i + 1]); $('[data-upnext]').textContent = n ? `Next: ${n.title}` : 'Up next'; paintQueue();
+  const n = byId.get(S.added[0] ?? S.queue[S.i + 1]); $('[data-upnext]').textContent = n ? `Next: ${n.title}` : 'Up next'; paintQueue(); paintQueued();
 }
 const queueEl = $('.queue');
 function paintQueue() {
@@ -317,7 +324,7 @@ view.addEventListener('pointermove', e => {
 for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, e => {
   const s = sw; sw = null; if (!s?.on) return;
   s.li.classList.remove('swiping'); s.li.style.setProperty('--sx', '0px'); setTimeout(() => s.li.classList.remove('ready'), 200);
-  if (e.type === 'pointerup' && s.ready) { const b = $('[data-queue]', s.li); addToQueue(b.dataset.queue); fly(b); }
+  if (e.type === 'pointerup' && s.ready) { const b = $('[data-queue]', s.li); if (addToQueue(b.dataset.queue)) fly(b); }
 });
 
 /* ---------- input ---------- */
@@ -325,7 +332,7 @@ const acts = { toggle, next: () => next(), prev, shuffle: toggleShuffle, repeat:
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.like) { toggleLike(b.dataset.like); if (likes.includes(b.dataset.like)) confetti(b); return; }
-  if (b.dataset.queue) { addToQueue(b.dataset.queue); return fly(b); }
+  if (b.dataset.queue) { const id = b.dataset.queue; if (S.added.includes(id)) { S.added = S.added.filter(x => x !== id); saveSpot(); paintModes(); return toast('Removed from queue'); } if (addToQueue(id)) fly(b); return; }
   if (b.dataset.qx) { S.added.splice(+b.dataset.qx, 1); saveSpot(); return paintModes(); }
   if (b.dataset.qa) { S.added.unshift(...S.added.splice(+b.dataset.qa, 1)); return next(); }
   if (b.dataset.qu) { S.i = +b.dataset.qu; return load(); }
