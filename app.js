@@ -24,11 +24,17 @@ function cover(key, { label = '', wide = false, hills = false, pal = hills ? ['#
   if (label) s += `<text x="18" y="${label.length > 6 ? 48 : 74}" font-family="Avenir Next,Segoe UI,system-ui,sans-serif" font-weight="800" letter-spacing="${label.length > 6 ? -.5 : -1.5}" font-size="${label.length > 12 ? 33 : label.length > 6 ? 38 : 66}" fill="#fff">${esc(label)}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${pal[0]}"/>${s}</svg>`;
 }
-const photo = p => `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(p.pos || '50% 50%')}">`;
-const listCover = (l, o = {}) => lib.covers?.[l.id]?.photo ? photo(lib.covers[l.id]) : cover(l.id, { label: l.label, hills: l.id === 'sound-of-music', ...o });
+// small copies everywhere except the banner, playlist header and full player
+const photo = (p, big) => `<img src="${esc(big ? p.photo : p.photo.replace('photos/', 'thumbs/'))}" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async" style="object-position:${esc(p.pos || '50% 50%')}">`;
+const listCover = (l, o = {}) => lib.covers?.[l.id]?.photo ? photo(lib.covers[l.id], o.wide || o.big) : cover(l.id, { label: l.label, hills: l.id === 'sound-of-music', ...o });
 const drawn = t => cover(t.id, { pal: paletteFor(t.year || t.id) });
 
-const trackCover = t => t.photo ? photo(t) : drawn(t);
+const trackCover = (t, big) => t.photo ? photo(t, big) : drawn(t);
+/* a picture that fails to load (weak signal) tries again a few times, and once more when the phone is back online */
+const retry = i => { i.src = i.src.split('?')[0] + '?r=' + Date.now(); };
+addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; const n = +(i.dataset.tries || 0); if (n < 4) { i.dataset.tries = n + 1; setTimeout(retry, 1000 * 2 ** n, i); } }, true);
+const mend = () => { for (const i of document.images) if (i.complete && !i.naturalWidth && i.src) { i.dataset.tries = 0; retry(i); } };
+addEventListener('online', mend); document.addEventListener('visibilitychange', () => { if (!document.hidden) mend(); });
 
 /* ---------- library ---------- */
 const lib = await fetch('library.json', { cache: 'no-cache' }).then(r => r.json());
@@ -147,7 +153,7 @@ function paintTrack() {
   $$('[data-title]').forEach(e => e.textContent = t.title);
   $$('[data-sub]').forEach(e => e.textContent = sub(t));
   $('[data-from]').textContent = S.qAt === S.i ? 'Your queue' : S.mixFrom !== null && S.i >= S.mixFrom ? 'Similar songs' : S.from;
-  for (const e of $$('.bar .art, .player .art')) e.innerHTML = trackCover(t);
+  for (const e of $$('.bar .art, .player .art')) e.innerHTML = trackCover(t, !!e.closest('.player'));
   player.style.setProperty('--pbg', `color-mix(in srgb, ${paletteFor(t.year || t.id)[0]} 62%, #0a1713)`);
   $('.np .like').dataset.like = t.id; paintLikes();
   lockScreen(t); paintModes(); paintRows(); paintTime(); paintState();
@@ -294,7 +300,7 @@ function home() {
 function listPage(l) {
   shown = l.tracks; shownName = l.name;
   view.innerHTML = `<div class="view"><a class="backlink" href="#/"><svg><use href="#i-back"/></svg>Home</a>
-    <div class="head"><span class="art">${listCover(l)}</span><div><h1>${esc(l.name)}</h1><p>${l.tracks.length ? `${count(l)}, ${mins(l)}${l.soon ? `. ${soon(l)}.` : ''}` : l.soon ? 'Coming soon' : 'Press the heart next to any song to keep it here.'}</p>
+    <div class="head"><span class="art">${listCover(l, { big: true })}</span><div><h1>${esc(l.name)}</h1><p>${l.tracks.length ? `${count(l)}, ${mins(l)}${l.soon ? `. ${soon(l)}.` : ''}` : l.soon ? 'Coming soon' : 'Press the heart next to any song to keep it here.'}</p>
     <div class="acts"${l.tracks.length ? '' : ' hidden'}><button class="pill main" data-playlist="${l.id}"><svg><use href="#i-play"/></svg><span>Play</span></button><button class="pill" data-playlist="${l.id}" data-mix><svg><use href="#i-shuffle"/></svg>Shuffle</button></div></div></div>${rowsHtml(l.tracks)}</div>`;
 }
 const scrolls = {}; let route = null, leaveSearch = () => {};
