@@ -25,7 +25,8 @@ function cover(key, { label = '', wide = false, hills = false, pal = hills ? ['#
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${pal[0]}"/>${s}</svg>`;
 }
 // small copies everywhere except the banner, playlist header and full player
-const photo = (p, big) => `<img src="${esc(big ? p.photo : p.photo.replace('photos/', 'thumbs/'))}" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async" style="object-position:${esc(p.pos || '50% 50%')}">`;
+const pic = (p, size) => p.photo.replace('photos/', 'pics/').replace('.jpg', `-${size}.webp`);
+const photo = (p, big) => `<img src="${esc(pic(p, big ? 'l' : 's'))}" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async" style="object-position:${esc(p.pos || '50% 50%')}${big ? `;background:url('${esc(pic(p, 's'))}') ${esc(p.pos || '50% 50%')}/cover` : ''}">`; // the small copy sits behind the big one while it loads
 const listCover = (l, o = {}) => lib.covers?.[l.id]?.photo ? photo(lib.covers[l.id], o.wide || o.big) : cover(l.id, { label: l.label, hills: l.id === 'sound-of-music', ...o });
 const drawn = t => cover(t.id, { pal: paletteFor(t.year || t.id) });
 
@@ -86,7 +87,7 @@ function dropMix() { if (S.mixFrom !== null) S.queue.length = Math.max(S.i + 1, 
 
 function load(play = true, at = 0) {
   const t = cur(); if (!t) return; topUp();
-  resumeAt = at; audio.src = t.file;
+  resumeAt = at; audio.preload = play ? 'auto' : 'metadata'; audio.src = t.file; // until she presses play, pictures go first
   if (play) start();
   paintTrack(); saveSpot();
 }
@@ -378,3 +379,9 @@ if (history.state) history.replaceState(null, '');
 render(); paintModes();
 const spot = store.get('spot');
 if (spot?.queue?.length && spot.queue.every(id => byId.has(id)) && spot.queue[spot.i]) { Object.assign(S, { base: spot.base, queue: spot.queue, added: (spot.added || []).filter(id => byId.has(id)), i: spot.i, from: spot.from, mixFrom: spot.mixFrom ?? null }); load(false, spot.t || 0); }
+
+/* once the first screen is up, fetch the rest of the small pictures so every list opens with its photos in place */
+const early = [...new Set([...lib.tracks, ...Object.values(lib.covers || {})].filter(x => x.photo).map(x => pic(x, 's')))], held = [];
+const fetchEarly = () => { const u = early.shift(); if (!u) return; const i = new Image(); held.push(i); i.onload = i.onerror = fetchEarly; i.src = u; };
+const startEarly = () => { for (let k = 0; k < 4; k++) fetchEarly(); };
+if (document.readyState === 'complete') startEarly(); else addEventListener('load', startEarly);
