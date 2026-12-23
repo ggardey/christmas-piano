@@ -126,16 +126,17 @@ addEventListener('pagehide', saveSpot);
 
 /* lock screen, headphones, car controls */
 const ms = navigator.mediaSession;
-if (ms) for (const [k, f] of Object.entries({ play: start, pause: () => audio.pause(), nexttrack: () => next(), previoustrack: prev, seekto: d => { audio.currentTime = d.seekTime; } })) try { ms.setActionHandler(k, f); } catch {}
+// iPhone shows previous / next only when the 10-second skip actions are off, and can forget the buttons between songs
+function lockButtons() { if (ms) for (const [k, f] of Object.entries({ play: start, pause: () => audio.pause(), nexttrack: () => next(), previoustrack: prev, seekto: d => { audio.currentTime = d.seekTime; position(); }, seekbackward: null, seekforward: null })) try { ms.setActionHandler(k, f); } catch {} }
+lockButtons(); audio.addEventListener('playing', () => { lockButtons(); position(); });
+for (const e of ['play', 'pause']) audio.addEventListener(e, () => { if (ms) ms.playbackState = audio.paused ? 'paused' : 'playing'; });
 function position() { if (ms?.setPositionState && Number.isFinite(audio.duration)) try { ms.setPositionState({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: 1 }); } catch {} }
-const side = i => Math.min(i.naturalWidth, i.naturalHeight);
+const square = t => t.photo ? new URL(t.photo.replace('photos/', 'covers/'), location.href.split('#')[0]).href : new URL('home-512.png', location.href.split('#')[0]).href;
+let ahead; // the next song's cover, fetched early so it is ready while the phone is locked
 function lockScreen(t) {
   if (!ms) return;
-  const set = artwork => { ms.metadata = new MediaMetadata({ title: t.title, artist: lib.artist, album: t.year ? `Christmas ${t.year}` : 'Piano', artwork }); };
-  set([{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]);
-  const img = new Image(), [px, py] = (t.photo && t.pos || '50% 50%').split(' ').map(parseFloat);
-  img.onload = () => { if (cur() !== t) return; const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(img, (img.naturalWidth - side(img)) * px / 100, (img.naturalHeight - side(img)) * py / 100, side(img), side(img), 0, 0, 512, 512); set([{ src: c.toDataURL('image/png'), sizes: '512x512', type: 'image/png' }]); };
-  img.src = t.photo || 'data:image/svg+xml,' + encodeURIComponent(drawn(t));
+  ms.metadata = new MediaMetadata({ title: t.title, artist: lib.artist, album: t.year ? `Christmas ${t.year}` : lib.title, artwork: [{ src: square(t), sizes: t.photo ? '1024x1024' : '512x512', type: t.photo ? 'image/jpeg' : 'image/png' }] });
+  const n = byId.get(S.added[0] || S.queue[S.i + 1]); if (n) { ahead = new Image(); ahead.src = square(n); }
 }
 
 /* ---------- painting ---------- */
