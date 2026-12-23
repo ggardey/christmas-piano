@@ -26,7 +26,7 @@ function cover(key, { label = '', wide = false, hills = false, pal = hills ? ['#
 }
 // small copies everywhere except the banner, playlist header and full player
 const pic = (p, size) => p.photo.replace('photos/', 'pics/').replace('.jpg', `-${size}.webp`);
-const photo = (p, big) => `<img src="${esc(pic(p, big ? 'l' : 's'))}" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async" style="object-position:${esc(p.pos || '50% 50%')}${big ? `;background:url('${esc(pic(p, 's'))}') ${esc(p.pos || '50% 50%')}/cover` : ''}">`; // the small copy sits behind the big one while it loads
+const photo = (p, big) => { const at = esc(p.pos || '50% 50%'); return `<img class="${esc(p.photo.slice(7, -4))}" src="${esc(pic(p, big ? 'l' : 's'))}" alt="" loading="${big ? 'eager' : 'lazy'}" decoding="async" style="object-position:${at};background-position:${at}">`; }; // mini.css shows a mini copy behind it until it loads
 const listCover = (l, o = {}) => lib.covers?.[l.id]?.photo ? photo(lib.covers[l.id], o.wide || o.big) : cover(l.id, { label: l.label, hills: l.id === 'sound-of-music', ...o });
 const drawn = t => cover(t.id, { pal: paletteFor(t.year || t.id) });
 
