@@ -52,7 +52,7 @@ document.title = lib.title;
 /* ---------- playback ---------- */
 const audio = new Audio(); audio.preload = 'auto';
 const S = { base: [], queue: [], added: [], i: -1, from: '', shuffle: false, repeat: 'off', mixFrom: null, ...store.get('prefs') };
-let recent = (store.get('recent') || []).filter(id => byId.has(id));
+let recent = (store.get('recent') || []).filter(id => byId.has(id) || listById.has(id.slice(5))); // song ids, and "list:" + playlist id
 let errors = 0, seeking = false, resumeAt = 0, lastSaved = 0;
 const cur = () => byId.get(S.queue[S.i]);
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -86,7 +86,7 @@ function load(play = true, at = 0) {
 }
 const start = () => audio.play().catch(e => { if (e.name === 'NotAllowedError') toast('Tap play to start'); });
 function playFrom(ids, id, from, shuffle = S.shuffle) {
-  S.base = ids; S.from = from; S.shuffle = shuffle; S.mixFrom = null;
+  S.base = ids; S.from = from; S.shuffle = shuffle; S.mixFrom = null; if (ids.length < 2 && S.repeat === 'all') S.repeat = 'off';
   if (shuffle) { const first = id ?? ids[Math.floor(Math.random() * ids.length)]; S.queue = [first, ...mix(ids.filter(x => x !== first))]; S.i = 0; }
   else { S.queue = [...ids]; S.i = id ? ids.indexOf(id) : 0; }
   savePrefs(); load();
@@ -110,12 +110,12 @@ function toggleShuffle() {
   if (S.shuffle) { S.queue = [id, ...mix(S.base.filter(x => x !== id))]; S.i = 0; } else { S.queue = [...S.base]; S.i = S.base.indexOf(id); if (S.i < 0) { S.queue.unshift(id); S.i = 0; } }
   S.mixFrom = null; topUp(); savePrefs(); saveSpot(); paintModes();
 }
-function toggleRepeat() { S.repeat = { all: 'one', one: 'off', off: 'all' }[S.repeat]; if (S.repeat === 'all' && S.base.length > 1) dropMix(); else topUp(); saveSpot(); savePrefs(); paintModes(); toast({ all: 'Repeating the playlist', one: 'Repeating this song', off: 'Repeat is off. Similar songs play next.' }[S.repeat]); }
+function toggleRepeat() { S.repeat = { all: 'one', one: 'off', off: S.base.length > 1 ? 'all' : 'one' }[S.repeat]; if (S.repeat === 'all' && S.base.length > 1) dropMix(); else topUp(); saveSpot(); savePrefs(); paintModes(); toast({ all: 'Repeating the playlist', one: 'Repeating this song', off: 'Repeat is off. Similar songs play next.' }[S.repeat]); }
 
 const duration = () => Number.isFinite(audio.duration) ? audio.duration : cur()?.duration || 0;
 audio.addEventListener('loadedmetadata', () => { if (resumeAt) audio.currentTime = resumeAt; resumeAt = 0; paintTime(); position(); });
 audio.addEventListener('timeupdate', () => { paintTime(); if (Math.abs(audio.currentTime - lastSaved) > 5) { lastSaved = audio.currentTime; saveSpot(); } });
-audio.addEventListener('playing', () => { errors = 0; const id = cur().id; if (recent[0] !== id) { recent = [id, ...recent.filter(x => x !== id)].slice(0, 30); store.set('recent', recent); paintRecent(); } });
+audio.addEventListener('playing', () => { errors = 0; const id = cur().id, l = (S.mixFrom === null || S.i < S.mixFrom) && lists.find(l => l.name === S.from), now = l ? ['list:' + l.id, id] : [id]; if (now.some((x, k) => recent[k] !== x)) { recent = [...now, ...recent.filter(x => !now.includes(x))].slice(0, 30); store.set('recent', recent); paintRecent(); } });
 audio.addEventListener('ended', () => next(true));
 audio.addEventListener('seeked', position);
 audio.addEventListener('error', () => { if (!cur()) return; if (++errors >= Math.min(3, S.queue.length)) return toast("Can't load the music. Check your connection."); toast(`Skipped ${cur().title}`); next(); });
@@ -195,13 +195,50 @@ function paintModes() {
 const queueEl = $('.queue');
 function paintQueue() {
   if (queueEl.hidden) return;
-  const item = (id, attr, x) => { const t = byId.get(id); return t ? `<li class="item"><button class="row" ${attr}><span class="art">${trackCover(t)}</span><span class="meta"><b>${esc(t.title)}</b><small>${esc(sub(t))}</small></span></button>${x}</li>` : ''; };
+  const item = (id, attr, x) => { const t = byId.get(id); return t ? `<li class="item"><button class="row" ${attr}><span class="art">${trackCover(t)}</span><span class="meta"><b>${esc(t.title)}</b><small>${esc(sub(t))}</small></span></button>${x}<button class="ic grip" aria-label="Move ${esc(t.title)}. Use the up and down arrow keys."><svg><use href="#i-grip"/></svg></button></li>` : ''; };
   const added = S.added.map((id, k) => item(id, `data-qa="${k}"`, `<button class="ic qx" data-qx="${k}" aria-label="Remove ${esc(byId.get(id)?.title)} from queue">×</button>`)).join('');
   const cut = S.mixFrom ?? Infinity, some = (a, b) => S.queue.slice(a, b).map((id, k) => item(id, `data-qu="${a + k}"`, '')).join('');
   const rest = some(S.i + 1, Math.max(S.i + 1, Math.min(cut, S.i + 41))), like = cut < S.i + 41 ? some(Math.max(cut, S.i + 1), S.i + 13) : '';
-  $('.queue-list').innerHTML = (added ? `<h3>In your queue</h3><ul class="list">${added}</ul>` : '') + (rest ? `<h3>${added ? 'Then from' : 'From'} ${esc(S.from || 'this playlist')}</h3><ul class="list">${rest}</ul>` : '') + (like ? `<h3>${added || rest ? 'Then similar songs' : 'Similar songs'}</h3><ul class="list">${like}</ul>` : '') || '<p class="empty">Nothing else is lined up.</p>';
+  $('.queue-list').innerHTML = (added ? `<h3 data-sec="a">In your queue</h3><ul class="list">${added}</ul>` : '') + (rest ? `<h3 data-sec="u">${added ? 'Then from' : 'From'} ${esc(S.from || 'this playlist')}</h3><ul class="list">${rest}</ul>` : '') + (like ? `<h3 data-sec="m">${added || rest ? 'Then similar songs' : 'Similar songs'}</h3><ul class="list">${like}</ul>` : '') || '<p class="empty">Nothing else is lined up.</p>';
 }
 function showQueue(on) { queueEl.hidden = !on; $('.upnext').setAttribute('aria-expanded', on); if (on) { paintQueue(); $('.queue-list').scrollTop = 0; } }
+/* drag a song by its handle to a new place in line */
+const qList = $('.queue-list'), qParts = () => $$('h3,.item', qList);
+const mixStart = () => Math.max(S.mixFrom ?? Infinity, S.i + 1);
+function moveSong(from, to) { // each is [section, place in that section]
+  const at = ([s, k]) => s === 'a' ? [S.added, k] : [S.queue, (s === 'u' ? S.i + 1 : mixStart()) + k];
+  const [list, k] = at(from), [id] = list.splice(k, 1); if (from[0] === 'u' && S.mixFrom !== null) S.mixFrom--;
+  const [dest, j] = at(to); dest.splice(j, 0, id); if (to[0] === 'u' && S.mixFrom !== null) S.mixFrom++;
+  saveSpot(); paintModes();
+}
+const placeOf = (parts, el) => { let s = parts[0].dataset.sec, k = -1; for (const p of parts) { if (p.dataset.sec) { if (p !== parts[0]) { s = p.dataset.sec; k = -1; } } else { k++; if (p === el) return [s, k]; } } };
+function grab(e) {
+  const el = e.target.closest('.grip')?.closest('.item'); if (!el || e.button) return; e.preventDefault();
+  const parts = qParts(), me = parts.indexOf(el), from = placeOf(parts, el), y0 = e.clientY, s0 = qList.scrollTop, gap = el.offsetHeight;
+  const mid = parts.map(p => { const r = p.getBoundingClientRect(); return r.top + r.height / 2; }); let y = y0, raf, order = parts;
+  el.classList.add('held'); qList.classList.add('sorting'); qList.setPointerCapture(e.pointerId); navigator.vibrate?.(8);
+  const step = () => {
+    const box = qList.getBoundingClientRect(), edge = y < box.top + 60 ? y - box.top - 60 : y > box.bottom - 60 ? y - box.bottom + 60 : 0;
+    if (edge) qList.scrollTop += Math.max(-12, Math.min(12, edge / 4));
+    const d = y - y0 + qList.scrollTop - s0, c = mid[me] + d; el.style.transform = `translateY(${d}px) scale(1.02)`;
+    const up = [], down = [];
+    parts.forEach((p, k) => { if (k === me) return; const above = k > me ? mid[k] < c : mid[k] <= c || k === 0; (above ? up : down).push(p); p.style.transform = k > me && above ? `translateY(${-gap}px)` : k < me && !above ? `translateY(${gap}px)` : ''; });
+    order = [...up, el, ...down]; raf = requestAnimationFrame(step);
+  };
+  const move = ev => { y = ev.clientY; };
+  const end = ev => {
+    if (ev.type === 'pointerup') y = ev.clientY; cancelAnimationFrame(raf); step(); cancelAnimationFrame(raf); for (const n of ['pointerup', 'pointercancel']) qList.removeEventListener(n, end); qList.removeEventListener('pointermove', move); qList.classList.remove('sorting');
+    const to = placeOf(order, el), top = qList.scrollTop; if (ev.type === 'pointerup' && to.join() !== from.join()) moveSong(from, to); else paintQueue(); qList.scrollTop = top;
+  };
+  qList.addEventListener('pointermove', move); for (const n of ['pointerup', 'pointercancel']) qList.addEventListener(n, end); step();
+}
+qList.addEventListener('pointerdown', grab);
+qList.addEventListener('keydown', e => {
+  const el = e.target.closest('.grip')?.closest('.item'), by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!el || !by) return; e.preventDefault();
+  const parts = qParts(), k = parts.indexOf(el); if (k + by < 1 || k + by >= parts.length) return;
+  const order = [...parts]; order.splice(k, 1); order.splice(k + by, 0, el); const n = order.filter(p => !p.dataset.sec).indexOf(el);
+  moveSong(placeOf(parts, el), placeOf(order, el)); $$('.grip', qList)[n]?.focus();
+});
 let tt; function toast(m) { const e = $('.toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2400); }
 
 /* ---------- pages ---------- */
@@ -209,7 +246,7 @@ const view = $('#view'); let shown = [], shownName = '';
 const row = t => `<li class="item"><button class="row" data-id="${esc(t.id)}"><span class="art">${trackCover(t)}</span><span class="meta"><b>${esc(t.title)}</b><small>${esc(sub(t))}</small></span><time>${fmt(t.duration)}</time><span class="eq"><i></i><i></i><i></i></span></button><button class="ic add" data-queue="${esc(t.id)}" aria-label="Add ${esc(t.title)} to queue"><svg><use href="#i-queue"/></svg></button><button class="ic like" data-like="${esc(t.id)}" aria-label="Like ${esc(t.title)}"><svg><use href="#i-heart"/></svg></button></li>`;
 const card = l => `<a class="card" href="#/${l.id}"><span class="art">${listCover(l)}</span><b>${esc(l.name)}</b><small>${count(l)}</small></a>`;
 const rowsHtml = ts => `<ul class="list">${ts.map(row).join('')}</ul>`;
-const recentCards = () => recent.slice(0, 12).map(id => { const t = byId.get(id); return `<button class="mini" data-recent="${esc(id)}"><span class="art">${trackCover(t)}</span><b>${esc(t.title)}</b></button>`; }).join('');
+const recentCards = () => recent.filter(id => byId.has(id) || listById.get(id.slice(5)).tracks.length).slice(0, 12).map(id => { const t = byId.get(id), l = !t && listById.get(id.slice(5)); return l ? `<a class="mini" href="#/${l.id}"><span class="art">${listCover(l)}</span><b>${esc(l.name)}</b><small>Playlist</small></a>` : `<button class="mini" data-recent="${esc(id)}"><span class="art">${trackCover(t)}</span><b>${esc(t.title)}</b></button>`; }).join('');
 function paintRecent() { const r = $('#recent'); if (!r) return; r.hidden = !recent.length; $('.strip', r).innerHTML = recentCards(); }
 /* Christmas leads from Halloween to January 13; the rest of the year the other piano music does. Add ?date=2027-02-01 to the address to preview a day. */
 const today = () => { const d = new URLSearchParams(location.search).get('date'); return d ? new Date(d + 'T12:00') : new Date(); };
@@ -266,6 +303,22 @@ let drag = null;
 player.addEventListener('pointerdown', e => { if (e.button === 0 && e.isPrimary && !e.target.closest('input,.queue')) drag = { y: e.clientY, t: e.timeStamp, d: 0 }; });
 player.addEventListener('pointermove', e => { if (!drag) return; drag.d = Math.max(0, e.clientY - drag.y); if (!drag.on) { if (drag.d < 8) return; drag.on = true; player.setPointerCapture(e.pointerId); } player.classList.add('drag'); player.style.transform = `translateY(${drag.d}px)`; });
 for (const ev of ['pointerup', 'pointercancel']) player.addEventListener(ev, e => { if (!drag) return; const { d, t } = drag; drag = null; player.classList.remove('drag'); player.style.transform = ''; if (e.type === 'pointerup' && (d > 100 || (d > 40 && d / (e.timeStamp - t) > .5))) closePlayer(); });
+
+/* ---------- swipe a song to the right to queue it ---------- */
+let sw = null;
+view.addEventListener('pointerdown', e => { const li = e.target.closest('.item'); sw = li && e.isPrimary && !e.button && e.clientX > 24 ? { li, x: e.clientX, y: e.clientY, d: 0 } : null; });
+view.addEventListener('pointermove', e => {
+  if (!sw) return; const dx = e.clientX - sw.x, dy = Math.abs(e.clientY - sw.y);
+  if (!sw.on) { if (dy > 10 && dy > dx) { sw = null; return; } if (dx < 12) return; sw.on = true; sw.li.setPointerCapture(e.pointerId); sw.li.classList.add('swiping'); $('.reveal', sw.li) || sw.li.insertAdjacentHTML('afterbegin', '<span class="reveal"><svg><use href="#i-queue"/></svg></span>'); }
+  sw.d = Math.max(0, dx - 12); if (sw.d > 84) sw.d = 84 + (sw.d - 84) * .25;
+  const ready = sw.d >= 64; if (ready && !sw.ready) navigator.vibrate?.(8); sw.ready = ready;
+  sw.li.classList.toggle('ready', ready); sw.li.style.setProperty('--sx', sw.d + 'px');
+});
+for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, e => {
+  const s = sw; sw = null; if (!s?.on) return;
+  s.li.classList.remove('swiping'); s.li.style.setProperty('--sx', '0px'); setTimeout(() => s.li.classList.remove('ready'), 200);
+  if (e.type === 'pointerup' && s.ready) { const b = $('[data-queue]', s.li); addToQueue(b.dataset.queue); fly(b); }
+});
 
 /* ---------- input ---------- */
 const acts = { toggle, next: () => next(), prev, shuffle: toggleShuffle, repeat: toggleRepeat, close: closePlayer, queue: () => showQueue(queueEl.hidden) };
