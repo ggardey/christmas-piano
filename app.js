@@ -261,9 +261,9 @@ const card = l => `<a class="card" href="#/${l.id}"><span class="art">${listCove
 const rowsHtml = ts => `<ul class="list">${ts.map(row).join('')}</ul>`;
 const recentCards = () => recent.filter(id => byId.has(id) || listById.get(id.slice(5)).tracks.length).slice(0, 12).map(id => { const t = byId.get(id), l = !t && listById.get(id.slice(5)); return l ? `<a class="mini" href="#/${l.id}"><span class="art">${listCover(l)}</span><b>${esc(l.name)}</b><small>Playlist</small></a>` : `<button class="mini" data-recent="${esc(id)}"><span class="art">${trackCover(t)}</span><b>${esc(t.title)}</b></button>`; }).join('');
 function paintRecent() { const r = $('#recent'); if (!r) return; r.hidden = !recent.length; $('.strip', r).innerHTML = recentCards(); }
-/* Christmas leads from Halloween to January 13; the rest of the year the other piano music does. Add ?date=2027-02-01 to the address to preview a day. */
+/* Christmas leads from Halloween to January 14; the rest of the year the other piano music does. Add ?date=2027-02-01 to the address to preview a day. */
 const today = () => { const d = new URLSearchParams(location.search).get('date'); return d ? new Date(d + 'T12:00') : new Date(); };
-const isSeason = d => { const n = (d.getMonth() + 1) * 100 + d.getDate(); return n >= 1031 || n < 114; };
+const isSeason = d => { const n = (d.getMonth() + 1) * 100 + d.getDate(); return n >= 1031 || n < 115; };
 const kind = l => l.own ? 'own' : l.group ? 'piano' : l.year ? 'year' : l.id === 'liked' ? 'liked' : 'xmas';
 const inOrder = () => (isSeason(today()) ? ['xmas', 'liked', 'year', 'piano', 'own'] : ['piano', 'liked', 'own', 'xmas', 'year']).flatMap(k => lists.filter(l => kind(l) === k));
 function home() {
@@ -273,7 +273,7 @@ function home() {
   view.innerHTML = `<div class="view"><div class="topbar"><div class="top"><h1>${esc(lib.title)}</h1></div>
     <div class="find"><input class="search" type="search" placeholder="Find a song" aria-label="Find a song" autocomplete="off" enterkeyhint="search"><button class="cancel" type="button">Cancel</button></div></div>
     <div id="results" hidden></div><div id="browse">${hero ? `
-    <div class="hero${lib.covers?.[hero.id]?.photo ? ' pic' : ''}"><span class="art">${listCover(hero, { wide: true, label: '' })}</span><div class="hero-t"><div><h2>${esc(hero.name)}</h2><p>${count(hero)}, ${mins(hero)}</p></div><a href="#/${hero.id}" aria-label="Open ${esc(hero.name)}"></a><button class="go" data-playlist="${hero.id}" aria-label="Play ${esc(hero.name)}"><svg><use href="#i-play"/></svg></button></div></div>
+    <div class="hero${lib.covers?.[hero.id]?.photo ? ' pic' : ''}${lib.covers?.[hero.id]?.titleTop ? ' top' : ''}"><span class="art">${listCover(hero, { wide: true, label: '' })}</span><div class="hero-t"><div><h2>${esc(hero.name)}</h2><p>${count(hero)}, ${mins(hero)}</p></div><a href="#/${hero.id}" aria-label="Open ${esc(hero.name)}"></a><button class="go" data-playlist="${hero.id}" aria-label="Play ${esc(hero.name)}"><svg><use href="#i-play"/></svg></button></div></div>
     <section id="recent"${recent.length ? '' : ' hidden'}><h3>Recently played</h3><div class="strip">${recentCards()}</div></section>
     ${season ? grid('Playlists', 'xmas', 'liked') + grid('Year by year', 'year') + own + grid('Beyond Christmas', 'piano') : grid('Playlists', 'piano', 'liked') + own + grid('Christmas', 'xmas') + grid('Christmas by year', 'year')}` : '<p class="empty">No songs yet. Run the import script to add some.</p>'}</div></div>`;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '');

@@ -817,12 +817,12 @@
       "pos": "50% 50%"
     },
     "2021": {
-      "photo": "photos/mom-1ee9f65019.jpg",
+      "photo": "photos/mom-1310a18d08.jpg",
       "pos": "50% 50%"
     },
     "everything": {
-      "photo": "photos/mom-1310a18d08.jpg",
-      "pos": "50% 50%"
+      "photo": "photos/mom-1ee9f65019.jpg",
+      "pos": "50% 0%"
     },
     "traditional": {
       "photo": "photos/mom-d7413691d6.jpg",
@@ -838,7 +838,8 @@
     },
     "piano": {
       "photo": "photos/mom-60594ab7f5.jpg",
-      "pos": "50% 50%"
+      "pos": "50% 100%",
+      "titleTop": true
     },
     "liked": {
       "photo": "photos/mom-37b80d6001.jpg",
@@ -849,6 +850,6 @@
       "pos": "50% 64%"
     }
   },
-  "hero": "oldies",
-  "heroRest": "2025-classical-mix"
+  "hero": "everything",
+  "heroRest": "piano"
 }
