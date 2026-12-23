@@ -1,0 +1,854 @@
+{
+  "title": "George’s Piano",
+  "artist": "George Gardey",
+  "playlists": [
+    {
+      "id": "everything",
+      "name": "All Christmas",
+      "all": true
+    },
+    {
+      "id": "oldies",
+      "name": "Christmas Oldies",
+      "tag": "oldies",
+      "label": "Oldies",
+      "short": "Oldies"
+    },
+    {
+      "id": "traditional",
+      "name": "Traditional Christmas",
+      "tag": "traditional",
+      "label": "Traditional",
+      "short": "Traditional"
+    },
+    {
+      "id": "sound-of-music",
+      "name": "The Sound of Music",
+      "label": "Sound of Music",
+      "tag": "sound-of-music",
+      "soon": true,
+      "own": true
+    },
+    {
+      "id": "2025-classical-mix",
+      "name": "2025 Classical Mix",
+      "label": "2025 Mix",
+      "tag": "mix2025",
+      "group": "piano"
+    },
+    {
+      "id": "piano",
+      "name": "All Other Piano",
+      "label": "Piano",
+      "tag": "piano",
+      "group": "piano"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "carol-of-the-bells-d949e4",
+      "title": "Carol of the Bells",
+      "year": 2021,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 85,
+      "file": "audio/carol-of-the-bells-d949e4.m4a",
+      "photo": "photos/mom-83249d53d3.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "here-comes-santa-claus-bcb313",
+      "title": "Here Comes Santa Claus",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 89,
+      "file": "audio/here-comes-santa-claus-bcb313.m4a",
+      "photo": "photos/mom-5618f4f329.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "jingle-bell-rock-237bde",
+      "title": "Jingle Bell Rock",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 126,
+      "file": "audio/jingle-bell-rock-237bde.m4a",
+      "photo": "photos/mom-62bac974cc.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "night-before-christmas-song-549fed",
+      "title": "The Night Before Christmas Song",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 120,
+      "file": "audio/night-before-christmas-song-549fed.m4a",
+      "photo": "photos/mom-47b50f4fbf.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "o-come-o-come-emmanuel-598c02",
+      "title": "O Come, O Come, Emmanuel",
+      "year": 2021,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 126,
+      "file": "audio/o-come-o-come-emmanuel-598c02.m4a",
+      "photo": "photos/mom-b4c53eb94b.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "rockin-around-the-christmas-tree-53b425",
+      "title": "Rockin’ Around the Christmas Tree",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 86,
+      "file": "audio/rockin-around-the-christmas-tree-53b425.m4a",
+      "photo": "photos/mom-99948795d2.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "santa-claus-is-coming-to-town-bd68c0",
+      "title": "Santa Claus Is Coming to Town",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 64,
+      "file": "audio/santa-claus-is-coming-to-town-bd68c0.m4a",
+      "photo": "photos/mom-b27b493c04.jpg",
+      "pos": "44% 50%"
+    },
+    {
+      "id": "sleigh-ride-630109",
+      "title": "Sleigh Ride",
+      "year": 2021,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 123,
+      "file": "audio/sleigh-ride-630109.m4a",
+      "photo": "photos/mom-d3a892ea02.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "favorite-things-160573",
+      "title": "My Favorite Things",
+      "year": 2020,
+      "tags": [
+        "oldies",
+        "sound-of-music"
+      ],
+      "duration": 71,
+      "file": "audio/favorite-things-160573.m4a",
+      "photo": "photos/mom-1310a18d08.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "hark-the-herald-angels-sing-13fa2e",
+      "title": "Hark the Herald Angels Sing",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 135,
+      "file": "audio/hark-the-herald-angels-sing-13fa2e.m4a",
+      "photo": "photos/mom-d99876dde5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "have-yourself-a-merry-little-christmas-c16d59",
+      "title": "Have Yourself a Merry Little Christmas",
+      "year": 2020,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 120,
+      "file": "audio/have-yourself-a-merry-little-christmas-c16d59.m4a",
+      "photo": "photos/mom-06d416283d.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "it-came-upon-a-midnight-clear-f172b2",
+      "title": "It Came Upon a Midnight Clear",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 114,
+      "file": "audio/it-came-upon-a-midnight-clear-f172b2.m4a",
+      "photo": "photos/mom-11700921a8.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "let-it-snow-812d64",
+      "title": "Let It Snow",
+      "year": 2020,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 57,
+      "file": "audio/let-it-snow-812d64.m4a",
+      "photo": "photos/mom-0c90478cc8.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "o-christmas-tree-7e88fe",
+      "title": "O Christmas Tree",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 64,
+      "file": "audio/o-christmas-tree-7e88fe.m4a",
+      "photo": "photos/mom-7d3b37b702.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "o-little-town-of-bethlehem-017427",
+      "title": "O Little Town of Bethlehem",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 76,
+      "file": "audio/o-little-town-of-bethlehem-017427.m4a",
+      "photo": "photos/mom-8ebf3981f4.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "the-first-noel-ee3d7f",
+      "title": "The First Noel",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 100,
+      "file": "audio/the-first-noel-ee3d7f.m4a",
+      "photo": "photos/mom-e645578d57.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "the-little-drummer-boy-14d9a5",
+      "title": "The Little Drummer Boy",
+      "year": 2020,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 116,
+      "file": "audio/the-little-drummer-boy-14d9a5.m4a",
+      "photo": "photos/mom-d872d25988.jpg",
+      "pos": "50% 25%"
+    },
+    {
+      "id": "we-three-kings-d4f7ee",
+      "title": "We Three Kings",
+      "year": 2020,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 97,
+      "file": "audio/we-three-kings-d4f7ee.m4a",
+      "photo": "photos/mom-c749ef61c6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "white-christmas-90025b",
+      "title": "White Christmas",
+      "year": 2020,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 80,
+      "file": "audio/white-christmas-90025b.m4a",
+      "photo": "photos/mom-4757e8afb5.jpg",
+      "pos": "50% 28%"
+    },
+    {
+      "id": "angels-we-have-heard-on-high-bc2a2c",
+      "title": "Angels We Have Heard on High",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 112,
+      "file": "audio/angels-we-have-heard-on-high-bc2a2c.m4a",
+      "photo": "photos/mom-60594ab7f5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "auld-lang-syne-fef84e",
+      "title": "Auld Lang Syne",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 91,
+      "file": "audio/auld-lang-syne-fef84e.m4a",
+      "photo": "photos/mom-984aad9b6e.jpg",
+      "pos": "10% 50%"
+    },
+    {
+      "id": "away-in-a-manger-075631",
+      "title": "Away in a Manger",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 90,
+      "file": "audio/away-in-a-manger-075631.m4a",
+      "photo": "photos/mom-b9e859e2f1.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "chestnuts-roasting-on-an-open-fire-the-c-44ca47",
+      "title": "The Christmas Song (Chestnuts Roasting)",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 143,
+      "file": "audio/chestnuts-roasting-on-an-open-fire-the-c-44ca47.m4a",
+      "photo": "photos/mom-930dea6313.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "deck-the-halls-17f315",
+      "title": "Deck the Halls",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 53,
+      "file": "audio/deck-the-halls-17f315.m4a",
+      "photo": "photos/mom-33a34666e9.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "holly-jolly-christmas-77b8c3",
+      "title": "Holly Jolly Christmas",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 100,
+      "file": "audio/holly-jolly-christmas-77b8c3.m4a",
+      "photo": "photos/mom-dca3f7f5a3.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "ill-be-home-for-christmas-7e3700",
+      "title": "I’ll Be Home For Christmas",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 163,
+      "file": "audio/ill-be-home-for-christmas-7e3700.m4a",
+      "photo": "photos/mom-37b80d6001.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "its-beginning-to-look-a-lot-like-christm-7333aa",
+      "title": "It’s Beginning to Look a Lot Like Christmas",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 89,
+      "file": "audio/its-beginning-to-look-a-lot-like-christm-7333aa.m4a",
+      "photo": "photos/mom-d7413691d6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "its-the-most-wonderful-time-of-the-year-ddf413",
+      "title": "It’s the Most Wonderful Time of the Year",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 115,
+      "file": "audio/its-the-most-wonderful-time-of-the-year-ddf413.m4a",
+      "photo": "photos/mom-1dc9638d5e.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "joy-to-the-world-42df4e",
+      "title": "Joy to the World",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 97,
+      "file": "audio/joy-to-the-world-42df4e.m4a",
+      "photo": "photos/mom-1ee9f65019.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "o-come-all-ye-faithful-6ab048",
+      "title": "O Come All Ye Faithful",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 106,
+      "file": "audio/o-come-all-ye-faithful-6ab048.m4a",
+      "photo": "photos/mom-1556a30f35.jpg",
+      "pos": "50% 30%"
+    },
+    {
+      "id": "o-holy-night-11b275",
+      "title": "O Holy Night",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 120,
+      "file": "audio/o-holy-night-11b275.m4a",
+      "photo": "photos/mom-39147b28e5.jpg",
+      "pos": "100% 50%"
+    },
+    {
+      "id": "silent-night-568477",
+      "title": "Silent Night",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 138,
+      "file": "audio/silent-night-568477.m4a",
+      "photo": "photos/mom-b27b493c04.jpg",
+      "pos": "44% 50%"
+    },
+    {
+      "id": "silver-bells-e7a5d7",
+      "title": "Silver Bells",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 172,
+      "file": "audio/silver-bells-e7a5d7.m4a",
+      "photo": "photos/mom-b4c53eb94b.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "winter-wonderland-07eb3e",
+      "title": "Winter Wonderland",
+      "year": 2019,
+      "tags": [
+        "oldies"
+      ],
+      "duration": 76,
+      "file": "audio/winter-wonderland-07eb3e.m4a",
+      "photo": "photos/mom-7d3b37b702.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "bach-toccata-in-e-minor-bwv-914-c8f9ee",
+      "title": "Toccata in E Minor, BWV 914",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 486,
+      "file": "audio/bach-toccata-in-e-minor-bwv-914-c8f9ee.m4a",
+      "composer": "Johann Sebastian Bach",
+      "order": {
+        "piano": 7,
+        "mix2025": 8
+      },
+      "photo": "photos/mom-984aad9b6e.jpg",
+      "pos": "10% 50%"
+    },
+    {
+      "id": "beethoven-tempest-sonata-3rd-movement-26dfa4",
+      "title": "Tempest Sonata, 3rd Movement",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 357,
+      "file": "audio/beethoven-tempest-sonata-3rd-movement-26dfa4.m4a",
+      "composer": "Ludwig van Beethoven",
+      "order": {
+        "piano": 8,
+        "mix2025": 9
+      },
+      "photo": "photos/mom-99948795d2.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "canon-in-d-b192ef",
+      "title": "Canon in D",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 139,
+      "file": "audio/canon-in-d-b192ef.m4a",
+      "composer": "Johann Pachelbel",
+      "order": {
+        "piano": 15
+      },
+      "photo": "photos/mom-d3a892ea02.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "chopin-heroic-polonaise-op-53-george-gar-7d2838",
+      "title": "Heroic Polonaise, Op. 53",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 432,
+      "file": "audio/chopin-heroic-polonaise-op-53-george-gar-7d2838.m4a",
+      "composer": "Frédéric Chopin",
+      "order": {
+        "piano": 0,
+        "mix2025": 1
+      },
+      "photo": "photos/mom-d99876dde5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "chopin-nocturne-op-55-no-1-32d243",
+      "title": "Nocturne in F Minor, Op. 55 No. 1",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 302,
+      "file": "audio/chopin-nocturne-op-55-no-1-32d243.m4a",
+      "composer": "Frédéric Chopin",
+      "order": {
+        "piano": 3,
+        "mix2025": 4
+      },
+      "photo": "photos/mom-11700921a8.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "chopin-minute-waltz-george-gardey-3c7bff",
+      "title": "Minute Waltz",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 98,
+      "file": "audio/chopin-minute-waltz-george-gardey-3c7bff.m4a",
+      "composer": "Frédéric Chopin",
+      "order": {
+        "piano": 13
+      },
+      "photo": "photos/mom-33a34666e9.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "dance-of-the-sugar-plum-fairy-and-malagu-ae0faf",
+      "title": "Dance of the Sugar Plum Fairy and Malagueña",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 350,
+      "file": "audio/dance-of-the-sugar-plum-fairy-and-malagu-ae0faf.m4a",
+      "order": {
+        "piano": 17
+      },
+      "photo": "photos/mom-06d416283d.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "fu-r-elise-8a19a0",
+      "title": "Für Elise",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 158,
+      "file": "audio/fu-r-elise-8a19a0.m4a",
+      "composer": "Ludwig van Beethoven",
+      "order": {
+        "piano": 14
+      },
+      "photo": "photos/mom-47b50f4fbf.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "gavotte-34e8d0",
+      "title": "Gavotte",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 224,
+      "file": "audio/gavotte-34e8d0.m4a",
+      "order": {
+        "piano": 18
+      },
+      "photo": "photos/mom-dca3f7f5a3.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "georges-recital-c73727",
+      "title": "George’s Recital",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 259,
+      "file": "audio/georges-recital-c73727.m4a",
+      "order": {
+        "piano": 19
+      },
+      "photo": "photos/mom-37b80d6001.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "haydn-piano-concerto-in-d-major-d8d9a3",
+      "title": "Piano Concerto No. 11 in D Major",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 482,
+      "file": "audio/haydn-piano-concerto-in-d-major-d8d9a3.m4a",
+      "composer": "Joseph Haydn",
+      "order": {
+        "piano": 5,
+        "mix2025": 6
+      },
+      "photo": "photos/mom-d872d25988.jpg",
+      "pos": "50% 25%"
+    },
+    {
+      "id": "liebestraum-no-3-in-a-flat-major-george--7add21",
+      "title": "Liebestraum No. 3",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 289,
+      "file": "audio/liebestraum-no-3-in-a-flat-major-george--7add21.m4a",
+      "composer": "Franz Liszt",
+      "order": {
+        "piano": 1,
+        "mix2025": 2
+      },
+      "photo": "photos/mom-62bac974cc.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "liszt-grandes-e-tudes-de-paganini-no-6-4611f3",
+      "title": "Paganini Étude No. 6",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 369,
+      "file": "audio/liszt-grandes-e-tudes-de-paganini-no-6-4611f3.m4a",
+      "composer": "Franz Liszt",
+      "order": {
+        "piano": 6,
+        "mix2025": 7
+      },
+      "photo": "photos/mom-b9e859e2f1.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "liszt-grandes-e-tudes-de-paganini-no-6-d72678",
+      "title": "Paganini Étude No. 6 (another take)",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 357,
+      "file": "audio/liszt-grandes-e-tudes-de-paganini-no-6-d72678.m4a",
+      "composer": "Franz Liszt",
+      "order": {
+        "piano": 10
+      },
+      "photo": "photos/mom-1ee9f65019.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "liszt-liebestraum-no-3-george-gardey-19abaa",
+      "title": "Liebestraum No. 3 (another take)",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 287,
+      "file": "audio/liszt-liebestraum-no-3-george-gardey-19abaa.m4a",
+      "composer": "Franz Liszt",
+      "order": {
+        "piano": 11
+      },
+      "photo": "photos/mom-1310a18d08.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "liszt-un-sospiro-george-gardey-d81226",
+      "title": "Un sospiro",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 349,
+      "file": "audio/liszt-un-sospiro-george-gardey-d81226.m4a",
+      "composer": "Franz Liszt",
+      "order": {
+        "piano": 2,
+        "mix2025": 3
+      },
+      "photo": "photos/mom-39147b28e5.jpg",
+      "pos": "100% 50%"
+    },
+    {
+      "id": "nocturne-in-f-minor-george-gardey-gardey-c23ea1",
+      "title": "Nocturne in F Minor",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 140,
+      "file": "audio/nocturne-in-f-minor-george-gardey-gardey-c23ea1.m4a",
+      "composer": "George Gardey",
+      "order": {
+        "piano": 9,
+        "mix2025": 11
+      },
+      "photo": "photos/mom-60594ab7f5.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "rachmaninoff-moment-musicaux-op-16-no-4-b42ff4",
+      "title": "Moment Musical, Op. 16 No. 4",
+      "year": null,
+      "tags": [
+        "piano",
+        "mix2025"
+      ],
+      "duration": 201,
+      "file": "audio/rachmaninoff-moment-musicaux-op-16-no-4-b42ff4.m4a",
+      "composer": "Sergei Rachmaninoff",
+      "order": {
+        "piano": 4,
+        "mix2025": 5
+      },
+      "photo": "photos/mom-0c90478cc8.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "rachmaninoff-prelude-in-g-minor-george-g-b332c3",
+      "title": "Prelude in G Minor",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 289,
+      "file": "audio/rachmaninoff-prelude-in-g-minor-george-g-b332c3.m4a",
+      "composer": "Sergei Rachmaninoff",
+      "order": {
+        "piano": 12
+      },
+      "photo": "photos/mom-8ebf3981f4.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "wedding-1-4b789c",
+      "title": "Wedding",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 326,
+      "file": "audio/wedding-1-4b789c.m4a",
+      "order": {
+        "piano": 20
+      },
+      "photo": "photos/mom-d7413691d6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "youve-got-a-friend-in-me-e937f6",
+      "title": "You’ve Got a Friend in Me",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 132,
+      "file": "audio/youve-got-a-friend-in-me-e937f6.m4a",
+      "composer": "Randy Newman",
+      "order": {
+        "piano": 16
+      },
+      "photo": "photos/mom-4757e8afb5.jpg",
+      "pos": "50% 28%"
+    }
+  ],
+  "covers": {
+    "2019": {
+      "photo": "photos/mom-5618f4f329.jpg",
+      "pos": "50% 50%"
+    },
+    "2020": {
+      "photo": "photos/mom-99948795d2.jpg",
+      "pos": "50% 50%"
+    },
+    "2021": {
+      "photo": "photos/mom-1ee9f65019.jpg",
+      "pos": "50% 50%"
+    },
+    "everything": {
+      "photo": "photos/mom-1310a18d08.jpg",
+      "pos": "50% 50%"
+    },
+    "traditional": {
+      "photo": "photos/mom-d7413691d6.jpg",
+      "pos": "50% 50%"
+    },
+    "oldies": {
+      "photo": "photos/mom-83249d53d3.jpg",
+      "pos": "50% 50%"
+    },
+    "sound-of-music": {
+      "photo": "photos/mom-11700921a8.jpg",
+      "pos": "50% 50%"
+    },
+    "piano": {
+      "photo": "photos/mom-60594ab7f5.jpg",
+      "pos": "50% 50%"
+    },
+    "liked": {
+      "photo": "photos/mom-37b80d6001.jpg",
+      "pos": "50% 50%"
+    },
+    "2025-classical-mix": {
+      "photo": "photos/mom-e645578d57.jpg",
+      "pos": "50% 50%"
+    }
+  },
+  "hero": "oldies",
+  "heroRest": "2025-classical-mix"
+}
