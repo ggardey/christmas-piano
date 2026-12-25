@@ -53,7 +53,7 @@ const tagNames = Object.fromEntries(lib.playlists.filter(p => p.tag).map(p => [p
 const sub = t => t.tags.includes('piano') ? t.composer || lib.artist : [t.demo && 'Stand-in', t.year && `Christmas ${t.year}`, ...t.tags.map(x => tagNames[x])].filter(Boolean).join(' · ');
 const soon = l => l.soon ? (l.tracks.length ? 'More coming soon' : 'Coming soon') : '';
 const count = l => `${l.tracks.length} ${l.tracks.length === 1 ? 'song' : 'songs'}`;
-const mins = l => { const m = Math.round(l.tracks.reduce((a, t) => a + t.duration, 0) / 60); return m < 1 ? 'under a minute' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr ${m % 60} min`; };
+const mins = l => { const m = Math.round(l.tracks.reduce((a, t) => a + t.duration, 0) / 60); return m < 1 ? 'under a minute' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ''}`; };
 document.title = lib.title;
 
 /* ---------- playback ---------- */

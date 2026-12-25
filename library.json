@@ -52,7 +52,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 85,
+      "duration": 86,
       "file": "audio/carol-of-the-bells-d949e4.m4a",
       "photo": "photos/mom-83249d53d3.jpg",
       "pos": "50% 50%"
@@ -88,7 +88,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 120,
+      "duration": 121,
       "file": "audio/night-before-christmas-song-549fed.m4a",
       "photo": "photos/mom-47b50f4fbf.jpg",
       "pos": "50% 50%"
@@ -149,10 +149,13 @@
         "oldies",
         "sound-of-music"
       ],
-      "duration": 71,
+      "duration": 70,
       "file": "audio/favorite-things-160573.m4a",
       "photo": "photos/mom-1310a18d08.jpg",
-      "pos": "50% 50%"
+      "pos": "50% 50%",
+      "order": {
+        "sound-of-music": 3
+      }
     },
     {
       "id": "hark-the-herald-angels-sing-13fa2e",
@@ -209,7 +212,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 64,
+      "duration": 63,
       "file": "audio/o-christmas-tree-7e88fe.m4a",
       "photo": "photos/mom-7d3b37b702.jpg",
       "pos": "50% 50%"
@@ -221,7 +224,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 76,
+      "duration": 75,
       "file": "audio/o-little-town-of-bethlehem-017427.m4a",
       "photo": "photos/mom-8ebf3981f4.jpg",
       "pos": "50% 50%"
@@ -233,7 +236,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 100,
+      "duration": 98,
       "file": "audio/the-first-noel-ee3d7f.m4a",
       "photo": "photos/mom-e645578d57.jpg",
       "pos": "50% 50%"
@@ -245,7 +248,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 116,
+      "duration": 115,
       "file": "audio/the-little-drummer-boy-14d9a5.m4a",
       "photo": "photos/mom-d872d25988.jpg",
       "pos": "50% 25%"
@@ -257,7 +260,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 97,
+      "duration": 96,
       "file": "audio/we-three-kings-d4f7ee.m4a",
       "photo": "photos/mom-c749ef61c6.jpg",
       "pos": "50% 50%"
@@ -269,7 +272,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 80,
+      "duration": 79,
       "file": "audio/white-christmas-90025b.m4a",
       "photo": "photos/mom-4757e8afb5.jpg",
       "pos": "50% 28%"
@@ -293,7 +296,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 91,
+      "duration": 90,
       "file": "audio/auld-lang-syne-fef84e.m4a",
       "photo": "photos/mom-984aad9b6e.jpg",
       "pos": "10% 50%"
@@ -317,7 +320,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 143,
+      "duration": 142,
       "file": "audio/chestnuts-roasting-on-an-open-fire-the-c-44ca47.m4a",
       "photo": "photos/mom-930dea6313.jpg",
       "pos": "50% 50%"
@@ -341,7 +344,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 100,
+      "duration": 99,
       "file": "audio/holly-jolly-christmas-77b8c3.m4a",
       "photo": "photos/mom-dca3f7f5a3.jpg",
       "pos": "50% 50%"
@@ -353,7 +356,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 163,
+      "duration": 164,
       "file": "audio/ill-be-home-for-christmas-7e3700.m4a",
       "photo": "photos/mom-37b80d6001.jpg",
       "pos": "50% 50%"
@@ -377,7 +380,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 115,
+      "duration": 113,
       "file": "audio/its-the-most-wonderful-time-of-the-year-ddf413.m4a",
       "photo": "photos/mom-1dc9638d5e.jpg",
       "pos": "50% 50%"
@@ -389,7 +392,7 @@
       "tags": [
         "traditional"
       ],
-      "duration": 97,
+      "duration": 96,
       "file": "audio/joy-to-the-world-42df4e.m4a",
       "photo": "photos/mom-1ee9f65019.jpg",
       "pos": "50% 50%"
@@ -437,7 +440,7 @@
       "tags": [
         "oldies"
       ],
-      "duration": 172,
+      "duration": 170,
       "file": "audio/silver-bells-e7a5d7.m4a",
       "photo": "photos/mom-b4c53eb94b.jpg",
       "pos": "50% 50%"
@@ -449,9 +452,21 @@
       "tags": [
         "oldies"
       ],
-      "duration": 76,
+      "duration": 75,
       "file": "audio/winter-wonderland-07eb3e.m4a",
       "photo": "photos/mom-7d3b37b702.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "dance-of-the-sugar-plum-fairy-53fb49",
+      "title": "Dance of the Sugar Plum Fairy",
+      "year": 2019,
+      "tags": [
+        "traditional"
+      ],
+      "duration": 95,
+      "file": "audio/dance-of-the-sugar-plum-fairy-53fb49.m4a",
+      "photo": "photos/mom-e645578d57.jpg",
       "pos": "50% 50%"
     },
     {
@@ -462,7 +477,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 486,
+      "duration": 485,
       "file": "audio/bach-toccata-in-e-minor-bwv-914-c8f9ee.m4a",
       "composer": "Johann Sebastian Bach",
       "order": {
@@ -514,7 +529,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 432,
+      "duration": 431,
       "file": "audio/chopin-heroic-polonaise-op-53-george-gar-7d2838.m4a",
       "composer": "Frédéric Chopin",
       "order": {
@@ -532,7 +547,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 302,
+      "duration": 301,
       "file": "audio/chopin-nocturne-op-55-no-1-32d243.m4a",
       "composer": "Frédéric Chopin",
       "order": {
@@ -559,14 +574,14 @@
       "pos": "50% 50%"
     },
     {
-      "id": "dance-of-the-sugar-plum-fairy-and-malagu-ae0faf",
-      "title": "Dance of the Sugar Plum Fairy and Malagueña",
+      "id": "malaguena-7c2108",
+      "title": "Malagueña",
       "year": null,
       "tags": [
         "piano"
       ],
-      "duration": 350,
-      "file": "audio/dance-of-the-sugar-plum-fairy-and-malagu-ae0faf.m4a",
+      "duration": 228,
+      "file": "audio/malaguena-7c2108.m4a",
       "order": {
         "piano": 17
       },
@@ -580,7 +595,7 @@
       "tags": [
         "piano"
       ],
-      "duration": 158,
+      "duration": 156,
       "file": "audio/fu-r-elise-8a19a0.m4a",
       "composer": "Ludwig van Beethoven",
       "order": {
@@ -596,7 +611,7 @@
       "tags": [
         "piano"
       ],
-      "duration": 224,
+      "duration": 225,
       "file": "audio/gavotte-34e8d0.m4a",
       "order": {
         "piano": 18
@@ -605,19 +620,35 @@
       "pos": "50% 50%"
     },
     {
-      "id": "georges-recital-c73727",
-      "title": "George’s Recital",
+      "id": "a-morning-in-congaree-3ebf89",
+      "title": "A Morning in Congaree",
       "year": null,
       "tags": [
         "piano"
       ],
-      "duration": 259,
-      "file": "audio/georges-recital-c73727.m4a",
+      "duration": 129,
+      "file": "audio/a-morning-in-congaree-3ebf89.m4a",
       "order": {
         "piano": 19
       },
       "photo": "photos/mom-37b80d6001.jpg",
       "pos": "50% 50%"
+    },
+    {
+      "id": "rondo-alla-turca-109587",
+      "title": "Rondo alla Turca",
+      "year": null,
+      "tags": [
+        "piano"
+      ],
+      "duration": 126,
+      "file": "audio/rondo-alla-turca-109587.m4a",
+      "composer": "Wolfgang Amadeus Mozart",
+      "order": {
+        "piano": 19.5
+      },
+      "photo": "photos/mom-1556a30f35.jpg",
+      "pos": "50% 30%"
     },
     {
       "id": "haydn-piano-concerto-in-d-major-d8d9a3",
@@ -627,7 +658,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 482,
+      "duration": 479,
       "file": "audio/haydn-piano-concerto-in-d-major-d8d9a3.m4a",
       "composer": "Joseph Haydn",
       "order": {
@@ -645,7 +676,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 289,
+      "duration": 284,
       "file": "audio/liebestraum-no-3-in-a-flat-major-george--7add21.m4a",
       "composer": "Franz Liszt",
       "order": {
@@ -663,7 +694,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 369,
+      "duration": 368,
       "file": "audio/liszt-grandes-e-tudes-de-paganini-no-6-4611f3.m4a",
       "composer": "Franz Liszt",
       "order": {
@@ -675,12 +706,12 @@
     },
     {
       "id": "liszt-grandes-e-tudes-de-paganini-no-6-d72678",
-      "title": "Paganini Étude No. 6 (another take)",
+      "title": "Paganini Étude No. 6 (April 2022)",
       "year": null,
       "tags": [
         "piano"
       ],
-      "duration": 357,
+      "duration": 355,
       "file": "audio/liszt-grandes-e-tudes-de-paganini-no-6-d72678.m4a",
       "composer": "Franz Liszt",
       "order": {
@@ -691,12 +722,12 @@
     },
     {
       "id": "liszt-liebestraum-no-3-george-gardey-19abaa",
-      "title": "Liebestraum No. 3 (another take)",
+      "title": "Liebestraum No. 3 (November 2019)",
       "year": null,
       "tags": [
         "piano"
       ],
-      "duration": 287,
+      "duration": 283,
       "file": "audio/liszt-liebestraum-no-3-george-gardey-19abaa.m4a",
       "composer": "Franz Liszt",
       "order": {
@@ -731,7 +762,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 140,
+      "duration": 138,
       "file": "audio/nocturne-in-f-minor-george-gardey-gardey-c23ea1.m4a",
       "composer": "George Gardey",
       "order": {
@@ -749,7 +780,7 @@
         "piano",
         "mix2025"
       ],
-      "duration": 201,
+      "duration": 198,
       "file": "audio/rachmaninoff-moment-musicaux-op-16-no-4-b42ff4.m4a",
       "composer": "Sergei Rachmaninoff",
       "order": {
@@ -766,7 +797,7 @@
       "tags": [
         "piano"
       ],
-      "duration": 289,
+      "duration": 286,
       "file": "audio/rachmaninoff-prelude-in-g-minor-george-g-b332c3.m4a",
       "composer": "Sergei Rachmaninoff",
       "order": {
@@ -797,7 +828,7 @@
       "tags": [
         "piano"
       ],
-      "duration": 132,
+      "duration": 127,
       "file": "audio/youve-got-a-friend-in-me-e937f6.m4a",
       "composer": "Randy Newman",
       "order": {
@@ -805,6 +836,60 @@
       },
       "photo": "photos/mom-4757e8afb5.jpg",
       "pos": "50% 28%"
+    },
+    {
+      "id": "the-sound-of-music-1e304a",
+      "title": "The Sound of Music",
+      "year": null,
+      "tags": [
+        "piano",
+        "sound-of-music"
+      ],
+      "duration": 193,
+      "file": "audio/the-sound-of-music-1e304a.m4a",
+      "composer": "Rodgers & Hammerstein",
+      "order": {
+        "sound-of-music": 1,
+        "piano": 21
+      },
+      "photo": "photos/mom-c749ef61c6.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "sixteen-going-on-seventeen-f57370",
+      "title": "Sixteen Going on Seventeen",
+      "year": null,
+      "tags": [
+        "piano",
+        "sound-of-music"
+      ],
+      "duration": 315,
+      "file": "audio/sixteen-going-on-seventeen-f57370.m4a",
+      "composer": "Rodgers & Hammerstein",
+      "order": {
+        "sound-of-music": 2,
+        "piano": 22
+      },
+      "photo": "photos/mom-930dea6313.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "id": "edelweiss-563a8d",
+      "title": "Edelweiss",
+      "year": null,
+      "tags": [
+        "piano",
+        "sound-of-music"
+      ],
+      "duration": 147,
+      "file": "audio/edelweiss-563a8d.m4a",
+      "composer": "Rodgers & Hammerstein",
+      "order": {
+        "sound-of-music": 4,
+        "piano": 23
+      },
+      "photo": "photos/mom-1dc9638d5e.jpg",
+      "pos": "50% 50%"
     }
   ],
   "covers": {
